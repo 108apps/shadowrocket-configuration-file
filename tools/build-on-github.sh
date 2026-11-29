@@ -110,5 +110,7 @@ git add -A -- "${directories[@]}"
 if git diff --cached --quiet -- "${directories[@]}"; then
   echo "Artifacts are unchanged."
 else
-  git commit -m "Manual: обновление сгенерированных файлов [skip ci]"
+  # Коммит не создаём: изменения остаются в индексе, чтобы их можно было проверить перед коммитом вручную.
+  # git commit -m "Manual: обновление сгенерированных файлов [skip ci]"
+  echo "Artifact changes are staged. Review them and commit manually."
 fi
