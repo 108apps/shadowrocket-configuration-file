@@ -10,6 +10,26 @@
 
 Скрипты `tools/profiles/sr_*.sh` запускаются последовательно, используют шаблон `source/General.txt` из рабочей копии и перезаписывают одноимённые профили в `conf/`.
 
+## Локальная сборка `rules/`, `scripts/` и `modules/`
+
+```bash
+./tools/build-shadowrocket-rules.sh
+./tools/build-shadowrocket-scripts.sh
+./tools/build-shadowrocket-modules.sh
+```
+
+Composite action `.github/actions/build-shadowrocket-files` вызывает эти раннеры по отдельным шагам, а затем `./tools/build-shadowrocket-conf.sh`.
+
+## Полная локальная сборка
+
+`./tools/build-shadowrocket-files.sh`
+
+Скрипт запускает четыре раннера в том же порядке, что и composite action, и останавливается на первой ошибке. Он перезаписывает файлы в `rules/`, `scripts/`, `modules/` и `conf/`. Чтобы отключить замер времени сборки профилей, запустите его как `BUILD_TIMING=false ./tools/build-shadowrocket-files.sh`.
+
+Каждый раннер запускает генераторы из `tools/rules/`, `tools/scripts/` или `tools/modules/` последовательно, отдельным процессом `bash -e`, и перезаписывает одноимённые файлы в соответствующем каталоге. Тексты генераторов перенесены из composite action дословно. Единственное отличие: в `tools/modules/YT-Premium-V1-RU.sh` даты последних изменений передаются через переменные скрипта, а не через `$GITHUB_ENV`. Подробности см. в [YT-Premium-V1-RU.md](../tools/modules/YT-Premium-V1-RU.md).
+
+Генераторы рассчитаны на GNU-утилиты из `ubuntu-latest`. Нужны `curl`, `dig`, `jq`, `python3`, GNU `sed`, `grep` с ключом `-P` и `awk` с функцией `strftime`. На macOS установите недостающие утилиты командой `brew install gnu-sed grep gawk jq`. Раннеры сами ставят их каталоги `gnubin` первыми в `PATH`.
+
 ## Полная сборка через GitHub Actions
 
 `./tools/build-artifacts.sh`
@@ -32,7 +52,7 @@
 Исходный репозиторий `misha-tgshv/shadowrocket-configuration-file`.
 
 - При локальной сборке и в CI генерация `sr_ru_mini.conf` скачивает `source/community.list` из ветки `main` исходного репозитория.
-- Для `domains_community.list` и `domain_ips.list` CI скачивает соответственно `source/community.list` и `source/domains.list` из ветки `main` исходного репозитория
+- Для `domains_community.list` и `domain_ips.list` локальная сборка и CI скачивают соответственно `source/community.list` и `source/domains.list` из ветки `main` исходного репозитория, а не берут их из рабочей копии.
 
 **Файлы, которые не меняются при сборке**
 
