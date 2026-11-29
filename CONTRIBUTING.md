@@ -7,15 +7,23 @@
 ### Локальная сборка shadowrocket конфигураций
 
 ```bash
-./tools/build-shadowrocket-conf.sh
+./tools/build-conf.sh
 ```
 
 Обновляет только папку `conf/`.
 
-### Полная сборка
+### Полная локальная сборка
 
 ```bash
-./tools/build-artifacts.sh
+./tools/build.sh
+```
+
+Обновляет `conf/`, `rules/`, `modules/` и `scripts/` на вашем компьютере. Необходимые утилиты перечислены в [docs/build.md](docs/build.md).
+
+### Полная сборка в GitHub Actions
+
+```bash
+./tools/build-on-github.sh
 ```
 
 Обновляет `conf/`, `rules/`, `modules/` и `scripts/`.

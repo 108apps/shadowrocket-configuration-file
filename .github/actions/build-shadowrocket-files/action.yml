@@ -5,16 +5,16 @@ runs:
   steps:
     - name: Генерируем правила в каталоге rules/
       shell: bash -e {0}
-      run: ./tools/build-shadowrocket-rules.sh
+      run: ./tools/build-rules.sh
 
     - name: Генерируем скрипты в каталоге scripts/
       shell: bash -e {0}
-      run: ./tools/build-shadowrocket-scripts.sh
+      run: ./tools/build-scripts.sh
 
     - name: Генерируем модули в каталоге modules/
       shell: bash -e {0}
-      run: ./tools/build-shadowrocket-modules.sh
+      run: ./tools/build-modules.sh
 
     - name: Генерируем конфигурации Shadowrocket в каталоге conf/
       shell: bash -e {0}
-      run: BUILD_TIMING=false ./tools/build-shadowrocket-conf.sh
+      run: BUILD_TIMING=false ./tools/build-conf.sh

@@ -47,7 +47,7 @@ build_profile() {
   if [[ $BUILD_TIMING == true ]]; then
     start_ms=$(now_ms) || start_ms=''
   fi
-  bash -e "tools/profiles/$1.sh"
+  bash -e "tools/conf/$1.sh"
   if [[ -n $start_ms ]] && end_ms=$(now_ms); then
     printf '  Время сборки: %d ms\n' "$((end_ms - start_ms))"
   fi

@@ -4,8 +4,8 @@
 # — флаг -u помогает заметить обращение к переменной, которой ещё не задали значение.
 set -eu
 
-# shellcheck source=build-common.sh source-path=SCRIPTDIR/lib
-source "$(dirname "$0")/lib/build-common.sh"
+# shellcheck source=common.sh source-path=SCRIPTDIR/lib
+source "$(dirname "$0")/lib/common.sh"
 
 require_tools curl jq
 require_gnu_sed

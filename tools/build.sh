@@ -9,8 +9,8 @@ set -eu
 
 tools_dir=$(dirname "$0")
 
-# BUILD_TIMING, если задана, передаётся в build-shadowrocket-conf.sh через окружение.
-"$tools_dir/build-shadowrocket-rules.sh"
-"$tools_dir/build-shadowrocket-scripts.sh"
-"$tools_dir/build-shadowrocket-modules.sh"
-"$tools_dir/build-shadowrocket-conf.sh"
+# BUILD_TIMING, если задана, передаётся в build-conf.sh через окружение.
+"$tools_dir/build-rules.sh"
+"$tools_dir/build-scripts.sh"
+"$tools_dir/build-modules.sh"
+"$tools_dir/build-conf.sh"

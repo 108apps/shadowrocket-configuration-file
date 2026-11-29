@@ -5,7 +5,7 @@
 
 ## Сбой загрузки списка для профиля `mini`
 
-В `tools/profiles/sr_ru_mini.sh` результат `curl -s` передаётся в `awk`. При сбое загрузки `./tools/build-shadowrocket-conf.sh` может завершиться с кодом `0`. В таком профиле отсутствуют правила из `community.list`, трафик, который должен был совпасть с ними, может попасть под `FINAL,DIRECT`, а workflow может опубликовать профиль. Поведение унаследовано от прежней сборки.
+В `tools/conf/sr_ru_mini.sh` результат `curl -s` передаётся в `awk`. При сбое загрузки `./tools/build-conf.sh` может завершиться с кодом `0`. В таком профиле отсутствуют правила из `community.list`, трафик, который должен был совпасть с ними, может попасть под `FINAL,DIRECT`, а workflow может опубликовать профиль. Поведение унаследовано от прежней сборки.
 
 Для исправления нужно обработать сбой загрузки и завершить сборку с ошибкой.
 
@@ -17,7 +17,7 @@
 
 ## Ошибки в конвейерах генераторов
 
-Генераторы `tools/rules/*.sh`, `tools/scripts/*.sh`, `tools/modules/*.sh` и `tools/profiles/*.sh` запускаются через `bash -e` без `pipefail`, как прежде шаги composite action. Если последняя команда конвейера успешна, ошибка более ранней команды может остаться незамеченной: например, при сбое `curl` список правил окажется пустым или неполным. Перед изменением режима нужно проверить случаи, в которых пустой результат фильтрации допустим.
+Генераторы `tools/rules/*.sh`, `tools/scripts/*.sh`, `tools/modules/*.sh` и `tools/conf/*.sh` запускаются через `bash -e` без `pipefail`, как прежде шаги composite action. Если последняя команда конвейера успешна, ошибка более ранней команды может остаться незамеченной: например, при сбое `curl` список правил окажется пустым или неполным. Перед изменением режима нужно проверить случаи, в которых пустой результат фильтрации допустим.
 
 ## Временные файлы генераторов
 
@@ -39,8 +39,8 @@
 
 ## Проверка скриптов в ShellCheck
 
-ShellCheck сообщает `SC2155` в [../tools/build-shadowrocket-conf.sh](../tools/build-shadowrocket-conf.sh).<br>
-Вызов `brew --prefix` внутри `export` может скрыть код ошибки. Для генераторов в `tools/profiles/`, `tools/rules/`, `tools/scripts/` и `tools/modules/`, а также для `tools/lib/build-common.sh` ShellCheck нужен явный параметр `--shell=bash`, поскольку они запускаются или подключаются через Bash и не имеют shebang. Раннеры `tools/build-shadowrocket-{rules,scripts,modules}.sh` проверяйте с ключом `-x`, чтобы ShellCheck прочитал подключаемый `tools/lib/build-common.sh`.
+ShellCheck сообщает `SC2155` в [../tools/build-conf.sh](../tools/build-conf.sh).<br>
+Вызов `brew --prefix` внутри `export` может скрыть код ошибки. Для генераторов в `tools/conf/`, `tools/rules/`, `tools/scripts/` и `tools/modules/`, а также для `tools/lib/common.sh` ShellCheck нужен явный параметр `--shell=bash`, поскольку они запускаются или подключаются через Bash и не имеют shebang. Раннеры `tools/build-{rules,scripts,modules}.sh` проверяйте с ключом `-x`, чтобы ShellCheck прочитал подключаемый `tools/lib/common.sh`.
 
 В перенесённых дословно генераторах ShellCheck сообщает:
 

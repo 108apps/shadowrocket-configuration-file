@@ -6,33 +6,33 @@
 
 ## Локальная сборка `conf/`
 
-`./tools/build-shadowrocket-conf.sh`
+`./tools/build-conf.sh`
 
-Скрипты `tools/profiles/sr_*.sh` запускаются последовательно, используют шаблон `source/General.txt` из рабочей копии и перезаписывают одноимённые профили в `conf/`.
+Скрипты `tools/conf/sr_*.sh` запускаются последовательно, используют шаблон `source/General.txt` из рабочей копии и перезаписывают одноимённые профили в `conf/`.
 
 ## Локальная сборка `rules/`, `scripts/` и `modules/`
 
 ```bash
-./tools/build-shadowrocket-rules.sh
-./tools/build-shadowrocket-scripts.sh
-./tools/build-shadowrocket-modules.sh
+./tools/build-rules.sh
+./tools/build-scripts.sh
+./tools/build-modules.sh
 ```
 
-Composite action `.github/actions/build-shadowrocket-files` вызывает эти раннеры по отдельным шагам, а затем `./tools/build-shadowrocket-conf.sh`.
-
-## Полная локальная сборка
-
-`./tools/build-shadowrocket-files.sh`
-
-Скрипт запускает четыре раннера в том же порядке, что и composite action, и останавливается на первой ошибке. Он перезаписывает файлы в `rules/`, `scripts/`, `modules/` и `conf/`. Чтобы отключить замер времени сборки профилей, запустите его как `BUILD_TIMING=false ./tools/build-shadowrocket-files.sh`.
+Composite action `.github/actions/build-shadowrocket-files` вызывает эти раннеры по отдельным шагам, а затем `./tools/build-conf.sh`.
 
 Каждый раннер запускает генераторы из `tools/rules/`, `tools/scripts/` или `tools/modules/` последовательно, отдельным процессом `bash -e`, и перезаписывает одноимённые файлы в соответствующем каталоге. Тексты генераторов перенесены из composite action дословно. Единственное отличие: в `tools/modules/YT-Premium-V1-RU.sh` даты последних изменений передаются через переменные скрипта, а не через `$GITHUB_ENV`. Подробности см. в [YT-Premium-V1-RU.md](../tools/modules/YT-Premium-V1-RU.md).
 
 Генераторы рассчитаны на GNU-утилиты из `ubuntu-latest`. Нужны `curl`, `dig`, `jq`, `python3`, GNU `sed`, `grep` с ключом `-P` и `awk` с функцией `strftime`. На macOS установите недостающие утилиты командой `brew install gnu-sed grep gawk jq`. Раннеры сами ставят их каталоги `gnubin` первыми в `PATH`.
 
+## Полная локальная сборка
+
+`./tools/build.sh`
+
+Скрипт запускает четыре раннера в том же порядке, что и composite action, и останавливается на первой ошибке. Он перезаписывает файлы в `rules/`, `scripts/`, `modules/` и `conf/`. Чтобы отключить замер времени сборки профилей, запустите его как `BUILD_TIMING=false ./tools/build.sh`.
+
 ## Полная сборка через GitHub Actions
 
-`./tools/build-artifacts.sh`
+`./tools/build-on-github.sh`
 
 Для запуска `build-artifacts.yml` используйте версию GitHub CLI, в которой `gh workflow run` возвращает URL запуска. [Справка GitHub CLI](https://cli.github.com/manual/gh_workflow_run).
 

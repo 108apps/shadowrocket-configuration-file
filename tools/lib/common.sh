@@ -1,4 +1,4 @@
-# Общий код раннеров tools/build-shadowrocket-{rules,scripts,modules}.sh. Подключается через source.
+# Общий код раннеров tools/build-{rules,scripts,modules}.sh. Подключается через source.
 
 # Относительные пути в генераторах считаются от корня проекта.
 cd "$(dirname "${BASH_SOURCE[0]}")/../.." || exit 1
