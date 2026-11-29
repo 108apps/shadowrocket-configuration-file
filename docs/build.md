@@ -15,7 +15,7 @@
 
 ## Как устроена сборка
 
-Composite action `.github/actions/build-shadowrocket-files` вызывает раннеры по отдельным шагам в порядке `build-rules.sh`, `build-scripts.sh`, `build-modules.sh`, `build-conf.sh`. `./tools/build.sh` запускает их в том же порядке и останавливается на первой ошибке. Чтобы отключить замер времени сборки профилей, запустите его как `BUILD_TIMING=false ./tools/build.sh`.
+Composite action `.github/actions/build-shadowrocket-files` вызывает раннеры по отдельным шагам в порядке `build-rules.sh`, `build-scripts.sh`, `build-modules.sh`, `build-conf.sh`. `./tools/build.sh` запускает их в том же порядке и останавливается на первой ошибке. По умолчанию время сборки профилей не замеряется. Чтобы включить замер, запустите сборку как `BUILD_TIMING=true ./tools/build.sh` или `BUILD_TIMING=true ./tools/build-conf.sh`.
 
 Каждый раннер запускает генераторы из своего каталога в `tools/` последовательно, отдельным процессом `bash -e`, и перезаписывает одноимённые файлы в соответствующем каталоге артефактов. Генераторы `tools/conf/sr_*.sh` используют шаблон `source/General.txt` из рабочей копии.
 

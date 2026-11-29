@@ -6,7 +6,7 @@ set -eu
 
 # Замер времени сборки. Значение можно переопределить при запуске.
 if [[ -z ${BUILD_TIMING:-} ]]; then
-  BUILD_TIMING=true
+  BUILD_TIMING=false
 fi
 
 # Относительные пути к source/ и conf/ считаются от корня проекта.
@@ -50,8 +50,8 @@ build_profile() {
   bash -e "tools/conf/$1.sh"
   if [[ -n $start_ms ]] && end_ms=$(now_ms); then
     printf '  Время сборки: %d ms\n' "$((end_ms - start_ms))"
+    echo
   fi
-  echo
 }
 
 # --- Генерация конфигов ---
