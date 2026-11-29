@@ -3,7 +3,7 @@ name: Build and publish Shadowrocket files
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 3 * * *"
+    - cron: "0 3 * * *"
       timezone: 'Europe/Moscow'
   push:
     branches:
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout triggering commit
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
