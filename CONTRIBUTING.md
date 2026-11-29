@@ -8,16 +8,21 @@
 
 > source/ + tools/ + docs/ + .github/
 
+<details>
+<summary>Подробнее</summary>
+
+- `source/General.txt` — общий шаблон для файлов `conf/`.
 - `tools/` — логика сборки.
   - `tools/conf/` — генераторы для файлов `conf/`.
   - `tools/rules/`, `tools/scripts/`, `tools/modules/` — генераторы файлов для `rules/`, `scripts/` и `modules/`.
-- `source/General.txt` — общий шаблон профилей.
 - `source/community.list` и `source/domains.list` — входные списки доменов.
   - ⚠️ Сборка скачивает их из ветки `main` исходного репозитория, поэтому локальные правки этих файлов в результат сборки не попадают.
 - `.github/` — workflows и composite action, которые вызывают раннеры из `tools/`.
 
+</details>
+
 > Файлы в каталогах `conf/`, `rules/`, `modules/` и `scripts/` генерируются сборкой.<br>
-> Не пытайтесь редактировать их вручную, изменения будут затерты.
+> Не пытайтесь редактировать их вручную, изменения будут затерты ежедневным GitHub Actions `build-and-publish.yml`.
 
 Исключение: `rules/domains_discord.list`, `rules/domains_youtube.list` и `rules/voice_ports.list` — списки, которые редактируются вручную.<br>
 Сборка их не меняет.
