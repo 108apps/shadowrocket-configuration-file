@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   sync-fork:
+    # В исходном репозитории нет родителя, merge-upstream там завершится ошибкой.
+    if: github.event.repository.fork
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
