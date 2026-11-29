@@ -10,6 +10,8 @@
 
 Скрипты `tools/conf/sr_*.sh` запускаются последовательно, используют шаблон `source/General.txt` из рабочей копии и перезаписывают одноимённые профили в `conf/`.
 
+Нужны `curl`, `awk` и GNU `sed`. На macOS установите GNU sed командой `brew install gnu-sed`. Скрипт сам ставит его каталог `gnubin` первым в `PATH`.
+
 ## Локальная сборка `rules/`, `scripts/` и `modules/`
 
 ```bash
@@ -34,6 +36,8 @@ Composite action `.github/actions/build-shadowrocket-files` вызывает э�
 
 `./tools/build-on-github.sh`
 
+Нужны `git`, `gh`, `rsync` и `realpath`. Выполните вход в GitHub CLI командой `gh auth login`.
+
 Для запуска `build-artifacts.yml` используйте версию GitHub CLI, в которой `gh workflow run` возвращает URL запуска. [Справка GitHub CLI](https://cli.github.com/manual/gh_workflow_run).
 
 Перед запуском проверьте состояние репозитория.
@@ -45,14 +49,16 @@ Composite action `.github/actions/build-shadowrocket-files` вызывает э�
 После сборки скрипт проверяет её SHA и копирует файлы из артефакта `shadowrocket-files` в `conf/`, `modules/`, `rules/` и `scripts/`.<br>
 Если файлы изменились, скрипт коммитит только артефакты. Коммит остаётся локальным.
 
+Скрипт копирует файлы без удаления. Если сборка удалит файл, `build-and-publish.yml` закоммитит удаление, а `build-on-github.sh` оставит локальную копию на месте.
+
 ## Особенности сборки
 
 **Абсолютные ссылки**
 
 Исходный репозиторий `misha-tgshv/shadowrocket-configuration-file`.
 
-- При локальной сборке и в CI генерация `sr_ru_mini.conf` скачивает `source/community.list` из ветки `main` исходного репозитория.
-- Для `domains_community.list` и `domain_ips.list` локальная сборка и CI скачивают соответственно `source/community.list` и `source/domains.list` из ветки `main` исходного репозитория, а не берут их из рабочей копии.
+- Генераторы `sr_ru_mini.conf`, `domains_community.list` и `domain_ips.list` при любой сборке скачивают `source/community.list` и `source/domains.list` из ветки `main` исходного репозитория, а не берут их из рабочей копии.
+- В профилях `conf/` адрес `update-url` и правила `RULE-SET` со списками из `rules/` указывают на ветку `main` исходного репозитория. Локальные правки `rules/` профили не используют, пока они не попадут в эту ветку.
 
 **Файлы, которые не меняются при сборке**
 

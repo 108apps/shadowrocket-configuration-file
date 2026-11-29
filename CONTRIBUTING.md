@@ -1,6 +1,6 @@
 # Участие в разработке
 
-Перед подготовкой pull request ознакомьтесь с данным документом — описывается локальная сборка Shadowrocket-файлов.
+Перед подготовкой pull request ознакомьтесь с этим документом: в нём описано, где вносить изменения и как собрать Shadowrocket-файлы локально.
 
 Запускайте команды из корня репозитория.
 
@@ -51,7 +51,7 @@
 
 ### Полная сборка в GitHub Actions
 
-Позволяет проверить изменения на Linux-раннере GitHub Actions. Нужен GitHub CLI (`gh`).
+Позволяет проверить изменения на Linux-раннере GitHub Actions. Нужны `gh` с выполненным `gh auth login`, `rsync` и `realpath`.
 
 ```bash
 ./tools/build-on-github.sh
@@ -65,7 +65,9 @@
 ## Проверки
 
 - После изменения скриптов в `tools/` проверьте их командами `bash -n` и `shellcheck`.
-- После изменения `.github/*.yml` запустите `actionlint`.
+  Ключи запуска ShellCheck и известные предупреждения описаны в [docs/build-issues.md](docs/build-issues.md#проверка-скриптов-в-shellcheck).
+- После изменения `.github/workflows/*.yml` запустите `actionlint`.
+  Composite action `.github/actions/build-shadowrocket-files/action.yml` `actionlint` не проверяет, его проверяйте вручную.
 
 ## Pull request
 
