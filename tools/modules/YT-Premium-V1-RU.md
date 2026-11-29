@@ -1,10 +1,10 @@
-# Отличия `YT-Premium-V1-RU.sh` от composite action
+# Отличия `YT-Premium-V1-RU.sh` от исходного workflow
 
-Скрипт `YT-Premium-V1-RU.sh` перенесён из `.github/actions/build-shadowrocket-files/action.yml` с вынужденными отличиями. Остальные генераторы в `tools/rules/`, `tools/scripts/` и `tools/modules/` перенесены дословно.
+Скрипт `YT-Premium-V1-RU.sh` перенесён из `.github/workflows/run.yml` исходного репозитория с вынужденными отличиями.
 
 ## Исходные шаги
 
-В composite action было два шага. Первый шаг получал даты и передавал их второму через `$GITHUB_ENV`:
+В `run.yml` было два шага. Первый шаг получал даты и передавал их второму через `$GITHUB_ENV`:
 
 ```bash
 # Шаг «Получаем даты последних изменений»

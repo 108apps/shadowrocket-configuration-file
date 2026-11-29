@@ -20,7 +20,7 @@
 
 Composite action `.github/actions/build-shadowrocket-files` вызывает эти раннеры по отдельным шагам, а затем `./tools/build-conf.sh`.
 
-Каждый раннер запускает генераторы из `tools/rules/`, `tools/scripts/` или `tools/modules/` последовательно, отдельным процессом `bash -e`, и перезаписывает одноимённые файлы в соответствующем каталоге. Тексты генераторов перенесены из composite action дословно. Единственное отличие: в `tools/modules/YT-Premium-V1-RU.sh` даты последних изменений передаются через переменные скрипта, а не через `$GITHUB_ENV`. Подробности см. в [YT-Premium-V1-RU.md](../tools/modules/YT-Premium-V1-RU.md).
+Каждый раннер запускает генераторы из `tools/rules/`, `tools/scripts/` или `tools/modules/` последовательно, отдельным процессом `bash -e`, и перезаписывает одноимённые файлы в соответствующем каталоге. Тексты генераторов перенесены дословно из шагов `.github/workflows/run.yml` исходного репозитория. Единственное отличие: в `tools/modules/YT-Premium-V1-RU.sh` даты последних изменений передаются через переменные скрипта, а не через `$GITHUB_ENV`. Подробности см. в [YT-Premium-V1-RU.md](../tools/modules/YT-Premium-V1-RU.md).
 
 Генераторы рассчитаны на GNU-утилиты из `ubuntu-latest`. Нужны `curl`, `dig`, `jq`, `python3`, GNU `sed`, `grep` с ключом `-P` и `awk` с функцией `strftime`. На macOS установите недостающие утилиты командой `brew install gnu-sed grep gawk jq`. Раннеры сами ставят их каталоги `gnubin` первыми в `PATH`.
 
