@@ -1,4 +1,4 @@
-# CONTRIBUTING.md
+# Участие в разработке
 
 Перед подготовкой pull request ознакомьтесь с данным документом — описывается локальная сборка Shadowrocket-файлов.
 
@@ -6,40 +6,35 @@
 
 ## Где вносить изменения
 
-Логика сборки находится в `tools/`.<br>
+> source/ + tools/ + docs/ + .github/
 
-- `tools/conf/` — генераторы профилей для `conf/`.
-- `tools/rules/`, `tools/scripts/`, `tools/modules/` — генераторы файлов для `rules/`, `scripts/` и `modules/`.
-- `tools/lib/common.sh` — общие функции раннеров.
+- `tools/` — логика сборки.
+  - `tools/conf/` — генераторы для файлов `conf/`.
+  - `tools/rules/`, `tools/scripts/`, `tools/modules/` — генераторы файлов для `rules/`, `scripts/` и `modules/`.
 - `source/General.txt` — общий шаблон профилей.
+- `source/community.list` и `source/domains.list` — входные списки доменов.
+  - ⚠️ Сборка скачивает их из ветки `main` исходного репозитория, поэтому локальные правки этих файлов в результат сборки не попадают.
+- `.github/` — workflows и composite action, которые вызывают раннеры из `tools/`.
 
-> Каталоги `conf/`, `rules/`, `modules/` и `scripts/` генерируются сборкой.
-> 
-> Не редактируйте их вручную!
-> Кроме файлов, которые сборка не меняет:<br>
->   `rules/domains_discord.list`, `rules/domains_youtube.list` и `rules/voice_ports.list`.
+> Файлы в каталогах `conf/`, `rules/`, `modules/` и `scripts/` генерируются сборкой.<br>
+> Не пытайтесь редактировать их вручную, изменения будут затерты.
+
+Исключение: `rules/domains_discord.list`, `rules/domains_youtube.list` и `rules/voice_ports.list` — списки, которые редактируются вручную.<br>
+Сборка их не меняет.
 
 ## Сборка
 
 ### Частичная локальная сборка
 
-```bash
-./tools/build-rules.sh
-```
+| Команда                    | Обновляет  |
+|----------------------------|------------|
+| `./tools/build-rules.sh`   | `rules/`   |
+| `./tools/build-scripts.sh` | `scripts/` |
+| `./tools/build-modules.sh` | `modules/` |
+| `./tools/build-conf.sh`    | `conf/`    |
 
-```bash
-./tools/build-scripts.sh
-```
-
-```bash
-./tools/build-modules.sh
-```
-
-```bash
-./tools/build-conf.sh # <<<
-```
-
-Обновляют соответственно `rules/`, `scripts/`, `modules/` и `conf/`. Необходимые утилиты перечислены в [docs/build.md](docs/build.md).
+Для быстрой проверки изменений в профилях достаточно `./tools/build-conf.sh`.
+Необходимые утилиты перечислены в [docs/build.md](docs/build.md).
 
 ### Полная локальная сборка
 
@@ -51,7 +46,7 @@
 
 ### Полная сборка в GitHub Actions
 
-Позволяет протестировать локальные изменения через GitHub Actions linux runner.
+Позволяет проверить изменения на Linux-раннере GitHub Actions. Нужен GitHub CLI (`gh`).
 
 ```bash
 ./tools/build-on-github.sh
@@ -66,6 +61,12 @@
 
 - После изменения скриптов в `tools/` проверьте их командами `bash -n` и `shellcheck`.
 - После изменения `.github/*.yml` запустите `actionlint`.
+
+## Pull request
+
+- Не включайте в pull request сгенерированные файлы из `conf/`, `rules/`, `modules/` и `scripts/`.
+  После слияния в `main` CI пересобирает и коммитит их сам.
+- Оформляйте сообщения коммитов по [Conventional Commits](https://www.conventionalcommits.org/ru/v1.0.0/).
 
 ## Дополнительная информация
 
