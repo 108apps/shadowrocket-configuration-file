@@ -70,7 +70,7 @@ build_profile sr_nonru_basic
 echo "Создаем sr_ru_mini.conf с заменой update-url и проксированием портов и telegram"
 build_profile sr_ru_mini
 
-echo "Создаем sr_ru_extended.conf без update-url и с пустыми строками после [Rule]"
+echo "Создаем sr_ru_extended.conf с пустыми строками после [Rule]"
 build_profile sr_ru_extended
 
 echo "Создаем sr_ru_geo.conf"
