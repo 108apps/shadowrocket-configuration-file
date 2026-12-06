@@ -16,5 +16,5 @@ sed -i "s|^update-url =.*|update-url = https://cdn.jsdelivr.net/gh/misha-tgshv/s
   echo "FINAL,DIRECT"
 } > conf/${CONFNAME}
 
-sed -i "1s/^/# @misha-tgshv, built on $(TZ=\"Asia/Novokuznetsk\" date)\n/" conf/${CONFNAME}
+sed -i "1s/^/# @misha-tgshv, built on $(TZ=Europe/Moscow date)\n/" conf/${CONFNAME}
 rm conf/General.tmp

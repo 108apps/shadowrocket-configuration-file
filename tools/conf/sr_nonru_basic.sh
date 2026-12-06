@@ -18,5 +18,5 @@ sed -i "s|^update-url =.*|update-url = https://cdn.jsdelivr.net/gh/misha-tgshv/s
 # Вставляем .ru в строку skip-proxy в conf/${CONFNAME}
 sed -i '/^skip-proxy/ s/$/,*.ru/' conf/${CONFNAME}
 
-sed -i "1s/^/# @misha-tgshv, built on $(TZ=\"Asia/Novokuznetsk\" date)\n/" conf/${CONFNAME}
+sed -i "1s/^/# @misha-tgshv, built on $(TZ=Europe/Moscow date)\n/" conf/${CONFNAME}
 rm conf/General.tmp

@@ -16,6 +16,6 @@ sed -i 's|^\(include = sr_ru_extended.conf\)|# \1|' conf/General.tmp
   echo ""
 } > conf/${CONFNAME}
 
-sed -i "1s/^/# @misha-tgshv, built on $(TZ=\"Asia/Novokuznetsk\" date)\n/" conf/${CONFNAME}
+sed -i "1s/^/# @misha-tgshv, built on $(TZ=Europe/Moscow date)\n/" conf/${CONFNAME}
 
 rm conf/General.tmp

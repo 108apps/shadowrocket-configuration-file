@@ -23,5 +23,5 @@ sed -i 's|^# Опционально\. Добавьте эти адреса в н
 # Вставляем .ru в строку skip-proxy в conf/${CONFNAME}
 sed -i '/^skip-proxy/ s/$/,*.ru,*.su,*.рф/' conf/${CONFNAME}
 
-sed -i "1s/^/# @misha-tgshv, built on $(TZ=\"Asia/Novokuznetsk\" date)\n/" conf/${CONFNAME}
+sed -i "1s/^/# @misha-tgshv, built on $(TZ=Europe/Moscow date)\n/" conf/${CONFNAME}
 rm conf/General.tmp

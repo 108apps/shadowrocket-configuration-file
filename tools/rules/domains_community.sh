@@ -1,11 +1,11 @@
 curl -s https://raw.githubusercontent.com/misha-tgshv/shadowrocket-configuration-file/main/source/community.list | \
 tr -d '\r' | \
-awk '
+TZ='Europe/Moscow' awk '
   BEGIN {
     print "# NAME: domains_community.list";
     print "# AUTHOR: misha-tgshv";
     print "# REPO: https://github.com/misha-tgshv/shadowrocket-configuration-file";
-    print "# UPDATED: " strftime("%Y-%m-%d %H:%M:%S", systime(), 1) " MSK";
+    print "# UPDATED: " strftime("%Y-%m-%d %H:%M:%S", systime()) " MSK";
     print "# SOURCE: https://github.com/misha-tgshv/shadowrocket-configuration-file/blob/main/rules/domains_community.list";
     before_youtube=1
   }

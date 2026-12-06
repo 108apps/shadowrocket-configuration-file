@@ -12,5 +12,5 @@ sed -i 's|^dns-server =.*|dns-server = system|' conf/General.tmp
   echo "FINAL,PROXY"
 } > conf/${CONFNAME}
 
-sed -i "1s/^/# @misha-tgshv, built on $(TZ=\"Asia/Novokuznetsk\" date)\n/" conf/${CONFNAME}
+sed -i "1s/^/# @misha-tgshv, built on $(TZ=Europe/Moscow date)\n/" conf/${CONFNAME}
 rm conf/General.tmp
