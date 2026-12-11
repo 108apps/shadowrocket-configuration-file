@@ -17,7 +17,7 @@
 
 Composite action `.github/actions/build-shadowrocket-files` вызывает раннеры по отдельным шагам в порядке `build-rules.sh`, `build-scripts.sh`, `build-modules.sh`, `build-conf.sh`. `./tools/build.sh` запускает их в том же порядке и останавливается на первой ошибке. По умолчанию время сборки профилей не замеряется. Чтобы включить замер, запустите сборку как `BUILD_TIMING=true ./tools/build.sh` или `BUILD_TIMING=true ./tools/build-conf.sh`.
 
-Каждый раннер запускает генераторы из своего каталога в `tools/` последовательно, отдельным процессом `bash -e`, и перезаписывает одноимённые файлы в соответствующем каталоге артефактов. Генераторы `tools/conf/sr_*.sh` используют шаблон `source/general-template.conf` из рабочей копии.
+Каждый раннер запускает генераторы из своего каталога в `tools/` последовательно, отдельным процессом `bash -e`, и перезаписывает одноимённые файлы в соответствующем каталоге артефактов. Основные профили собираются из шаблона `source/general-template.conf` в рабочей копии. Для `sr_ru_extended.conf` генератор записывает заголовок и пустую секцию `[Rule]`.
 
 Генераторы `tools/rules/`, `tools/scripts/` и `tools/modules/` перенесены из шагов `.github/workflows/run.yml` исходного репозитория. В `tools/modules/YT-Premium-V1-RU.sh` даты последних изменений передаются через переменные скрипта. Подробности см. в [YT-Premium-V1-RU.md](../tools/modules/YT-Premium-V1-RU.md).
 

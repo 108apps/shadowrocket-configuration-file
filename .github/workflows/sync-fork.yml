@@ -1,0 +1,27 @@
+name: Sync fork with parent repository
+
+on:
+  schedule:
+    - cron: '15 3 * * *'
+      timezone: 'Europe/Moscow'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-fork:
+    # В исходном репозитории нет родителя, merge-upstream там завершится ошибкой.
+    if: github.event.repository.fork
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Sync main with parent repository
+        run: |
+          gh api \
+            --method POST \
+            repos/${{ github.repository }}/merge-upstream \
+            -f branch=main

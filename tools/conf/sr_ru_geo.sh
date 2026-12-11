@@ -7,21 +7,27 @@ sed -i 's|^# Опционально\. Добавьте эти адреса в н
 
 {
   cat conf/General.tmp
-  echo "# Отправляем все сайты в ГЕО напрямую, а остальное в прокси"
+  echo "# Российские домены и IP-адреса идут напрямую, остальной трафик и исключения — через прокси."
   echo "[Rule]"
   echo "RULE-SET,https://cdn.jsdelivr.net/gh/misha-tgshv/shadowrocket-configuration-file@main/rules/custom-proxy.list,PROXY"
-  echo "GEOIP,RU,DIRECT"
+  echo ""
+  echo "DOMAIN-SUFFIX,ru,DIRECT"
+  echo "DOMAIN-SUFFIX,xn--p1ai,DIRECT"
+  echo "DOMAIN-SUFFIX,su,DIRECT"
   echo "RULE-SET,https://cdn.jsdelivr.net/gh/misha-tgshv/shadowrocket-configuration-file@main/rules/domains_ipchecker.list,DIRECT"
-  echo "# DOMAIN-SUFFIX,ru,DIRECT"
-  echo "# DOMAIN-SUFFIX,рф,DIRECT"
-  echo "# DOMAIN-SUFFIX,su,DIRECT"
+  echo ""
+  echo "# geosite:category-ru в формате Shadowrocket, включая домены вне российских зон."
+  echo "RULE-SET,https://raw.githubusercontent.com/Master-Yoba/shadowrocket-rules/release/rules-geosite/geosite-category-ru.list,DIRECT"
+  echo ""
+  echo "# Отправляем все сайты в ГЕО напрямую, а остальное в прокси"
+  echo "GEOIP,RU,DIRECT"
   echo ""
   echo "# Final"
   echo "FINAL,PROXY"
 } > conf/${CONFNAME}
 
 # Вставляем .ru в строку skip-proxy в conf/${CONFNAME}
-sed -i '/^skip-proxy/ s/$/,*.ru,*.su,*.рф/' conf/${CONFNAME}
+# sed -i '/^skip-proxy/ s/$/,*.ru,*.su,*.рф/' conf/${CONFNAME}
 
-sed -i "1s/^/# @misha-tgshv, built on $(TZ=\"Asia/Novokuznetsk\" date)\n/" conf/${CONFNAME}
+sed -i "1s/^/# @misha-tgshv, built on $(TZ=Europe/Moscow date)\n/" conf/${CONFNAME}
 rm conf/General.tmp
